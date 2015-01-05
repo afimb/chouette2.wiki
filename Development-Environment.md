@@ -1,3 +1,16 @@
+# Find the Port Address and Pause the Test
+
+Sometimes you just want to see what's going on in the browser. Although save_and_open_page gives you some idea of what's going on, you can't really click around, because the page it gives you is static and lacking assets.
+
+Just above the broken line in your test, add these two lines of code. Note that you have to have pry installed in your current gemset or specified in the Gemfile for this to work.
+
+```ruby
+puts current_url
+require 'pry'; binding.pry
+```
+
+Run the specs, and when they pause, copy the url and port number from the test output. Open your browser and paste the address into the window. Voila! You're now browsing your site in test mode!
+
 # Use the gem [byebug](http://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-byebug-gem)
 
 Inside any Rails application you can then invoke the debugger by calling the byebug method. Here's an example:
